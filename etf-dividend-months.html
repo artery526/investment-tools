@@ -16,6 +16,8 @@
     h1{margin:0 0 8px;font-size:clamp(25px,5vw,34px)}
     .intro,.note{color:var(--muted);line-height:1.7}
     .intro{margin:0 0 20px;font-size:14px}
+    .legend{display:flex;flex-wrap:wrap;gap:12px;margin:-8px 0 18px;color:var(--muted);font-size:13px}
+    .legend span{display:inline-flex;align-items:center;gap:5px}
     .panel{padding:clamp(16px,3vw,24px);border:1px solid var(--line);border-radius:16px;background:linear-gradient(155deg,rgba(16,38,58,.96),rgba(7,21,33,.98) 68%)}
     .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;scrollbar-color:#40728a #071521}
     table{width:100%;min-width:760px;border-collapse:separate;border-spacing:0;text-align:center}
@@ -27,6 +29,9 @@
     tbody th{position:sticky;left:0;z-index:1;background:#102d3e;text-align:left;font-weight:800}
     tbody tr:nth-child(even) td{background:#0b2231}
     tbody tr:nth-child(even) th{background:#122f40}
+    .badge{display:inline-grid;place-items:center;min-width:25px;height:23px;margin-left:6px;padding:0 4px;border:1px solid #82d9f1;border-radius:5px;color:#a7eeff;font-size:12px;font-weight:800;line-height:1;vertical-align:middle}
+    .badge.overseas{border-color:#e4bc79;color:#f4d49e}
+    .legend .badge{margin-left:0}
     .paid{background:rgba(35,124,93,.28);color:var(--green);font-size:21px;font-weight:800}
     tbody tr:nth-child(even) .paid{background:rgba(35,124,93,.28)}
     .none{font-size:18px}
@@ -42,6 +47,7 @@
   <main>
     <h1>🗓️ ETF 配息月份表</h1>
     <p class="intro">依提供的圖片與後續補充整理，供查閱各 ETF 的月份標記。</p>
+    <p class="legend" aria-label="ETF 類型標記"><span><b class="badge" aria-hidden="true">50</b>50 型</span><span><b class="badge overseas" aria-hidden="true">海</b>海外型</span></p>
     <section class="panel" aria-label="ETF 配息月份表">
       <div class="scroll" tabindex="0" aria-label="月份表，可水平捲動">
         <table>
@@ -72,6 +78,8 @@
     ['00401A',[1,2,3,4,5,6,7,8,9,10,11,12]],
     ['00402A',[]],['00403A',[2,5,8,11]]
   ];
+  var fifty=new Set(['00985A','00991A','00403A']);
+  var overseas=new Set(['00983A','00986A','00988A','00989A','00990A','00997A','00998A','00402A']);
   var uncertain={'00990A':true,'00402A':true};
   var body=document.getElementById('rows');
   dividends.forEach(function(entry){
@@ -79,6 +87,13 @@
     var row=document.createElement('tr');
     var heading=document.createElement('th');
     heading.scope='row';heading.textContent=ticker;
+    if(fifty.has(ticker)||overseas.has(ticker)){
+      var badge=document.createElement('span');
+      badge.className='badge'+(overseas.has(ticker)?' overseas':'');
+      badge.textContent=overseas.has(ticker)?'海':'50';
+      badge.setAttribute('aria-label',overseas.has(ticker)?'海外型':'50 型');
+      heading.appendChild(badge);
+    }
     if(uncertain[ticker]){
       var hint=document.createElement('span');
       hint.className='uncertain';hint.textContent='月份待確認';heading.appendChild(hint);
