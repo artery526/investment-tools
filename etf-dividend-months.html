@@ -20,13 +20,14 @@
     .legend span{display:inline-flex;align-items:center;gap:5px}
     .panel{padding:clamp(16px,3vw,24px);border:1px solid var(--line);border-radius:16px;background:linear-gradient(155deg,rgba(16,38,58,.96),rgba(7,21,33,.98) 68%)}
     .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;scrollbar-color:#40728a #071521}
-    table{width:100%;min-width:760px;border-collapse:separate;border-spacing:0;text-align:center}
+    table{width:100%;min-width:980px;border-collapse:separate;border-spacing:0;text-align:center}
     th,td{height:48px;padding:4px 6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
     tr:last-child td{border-bottom:0}
     th:last-child,td:last-child{border-right:0}
     thead th{position:sticky;top:0;z-index:2;background:#15384b;color:#d9f5ff}
-    th:first-child{position:sticky;left:0;z-index:3;width:114px;min-width:114px;text-align:left}
+    th:first-child{position:sticky;left:0;z-index:3;width:176px;min-width:176px;text-align:left}
     tbody th{position:sticky;left:0;z-index:1;background:#102d3e;text-align:left;font-weight:800}
+    .ticker-name{display:block;margin-top:3px;color:#b9d5df;font-size:12px;font-weight:500;line-height:1.3;overflow-wrap:anywhere}
     tbody tr:nth-child(even) td{background:#0b2231}
     tbody tr:nth-child(even) th{background:#122f40}
     .badge{display:inline-grid;place-items:center;min-width:25px;height:23px;margin-left:6px;padding:0 4px;border:1px solid #82d9f1;border-radius:5px;color:#a7eeff;font-size:12px;font-weight:800;line-height:1;vertical-align:middle}
@@ -65,19 +66,19 @@
   // Public, read-only data from the supplied image and the owner's later instructions.
   // Symbols beyond the 12 month columns are not assigned a month.
   var dividends=[
-    ['0056',[1,4,7,10]],['00878',[2,5,8,11]],['00919',[3,6,9,12]],
-    ['00929',[1,2,3,4,5,6,7,8,9,10,11,12]],
-    ['00980A',[2,5,8,11]],['00981A',[3,6,9,12]],['00982A',[2,5,8,11]],
-    ['00983A',[1]],['00984A',[1,4,7,10]],['00985A',[1]],
-    ['00986A',[11]],['00987A',[11]],['00988A',[10]],
-    ['00989A',[3,6,9,12]],['00990A',[]],['00991A',[1,7]],
-    ['00992A',[1,4,7,10]],['00993A',[1]],['00994A',[3,6,9,12]],
-    ['00995A',[1,4,7,10]],['00996A',[1,4,7,10]],['00997A',[1,4,7,10]],
-    ['00998A',[3,6,9,12]],['00999A',[3,6,9,12]],
-    ['00400A',[1,2,3,4,5,6,7,8,9,10,11,12]],
-    ['00401A',[1,2,3,4,5,6,7,8,9,10,11,12]],
-    ['00402A',[]],['00403A',[2,5,8,11]],
-    ['00405A',[]],['00406A',[7,9,10,11,12]]
+    ['0056',[1,4,7,10],'元大高股息'],['00878',[2,5,8,11],'國泰永續高股息'],['00919',[3,6,9,12],'群益台灣精選高息'],
+    ['00929',[1,2,3,4,5,6,7,8,9,10,11,12],'復華台灣科技優息'],
+    ['00980A',[2,5,8,11],'主動野村臺灣優選'],['00981A',[3,6,9,12],'主動統一台股增長'],['00982A',[2,5,8,11],'主動群益台灣強棒'],
+    ['00983A',[1],'主動中信ARK創新'],['00984A',[1,4,7,10],'主動安聯台灣高息'],['00985A',[1],'主動野村台灣50'],
+    ['00986A',[11],'主動台新龍頭成長'],['00987A',[11],'主動台新優勢成長'],['00988A',[10],'主動統一全球創新'],
+    ['00989A',[3,6,9,12],'主動摩根美國科技'],['00990A',[],'主動元大AI新經濟'],['00991A',[1,7],'主動復華未來50'],
+    ['00992A',[1,4,7,10],'主動群益科技創新'],['00993A',[1],'主動安聯台灣'],['00994A',[3,6,9,12],'主動第一金台股優'],
+    ['00995A',[1,4,7,10],'主動中信台灣卓越'],['00996A',[1,4,7,10],'主動兆豐台灣豐收'],['00997A',[1,4,7,10],'主動群益美國增長'],
+    ['00998A',[3,6,9,12],'主動復華金融股息'],['00999A',[3,6,9,12],'主動野村臺灣高息'],
+    ['00400A',[1,2,3,4,5,6,7,8,9,10,11,12],'主動國泰動能高息'],
+    ['00401A',[1,2,3,4,5,6,7,8,9,10,11,12],'主動摩根台灣鑫收'],
+    ['00402A',[],'主動安聯美國科技'],['00403A',[2,5,8,11],'主動統一升級50'],
+    ['00405A',[],'主動富邦台灣龍耀'],['00406A',[7,9,10,11,12],'主動中信台灣收益']
   ];
   var fifty=new Set(['00985A','00991A','00403A']);
   var overseas=new Set(['00983A','00986A','00988A','00989A','00990A','00997A','00998A','00402A']);
@@ -85,7 +86,7 @@
   var rowNotes={'00405A':'2026 尚無配息','00406A':'2026 已公告'};
   var body=document.getElementById('rows');
   dividends.forEach(function(entry){
-    var ticker=entry[0],months=entry[1];
+    var ticker=entry[0],months=entry[1],name=entry[2];
     var row=document.createElement('tr');
     var heading=document.createElement('th');
     heading.scope='row';heading.textContent=ticker;
@@ -96,6 +97,8 @@
       badge.setAttribute('aria-label',overseas.has(ticker)?'海外型':'50 型');
       heading.appendChild(badge);
     }
+    var nameLabel=document.createElement('span');
+    nameLabel.className='ticker-name';nameLabel.textContent=name;heading.appendChild(nameLabel);
     if(uncertain[ticker]){
       var hint=document.createElement('span');
       hint.className='uncertain';hint.textContent='月份待確認';heading.appendChild(hint);
