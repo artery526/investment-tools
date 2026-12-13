@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071521">
+  <meta name="description" content="可編輯的 ETF 配息月份表，可自行新增 ETF 與標記月份。">
+  <title>ETF 配息月份表｜財商工具庫</title>
+  <style>
+    :root{color-scheme:dark;--line:rgba(98,201,232,.28);--cyan:#8fe4ff;--muted:#a9c3cf;--green:#5de1a2;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{min-height:100vh;margin:0;background:radial-gradient(ellipse at top,#12334a 0,#071521 55%,#040b11 100%);color:#e8f9ff;font-family:var(--sans)}header{display:flex;justify-content:flex-end;padding:15px max(18px,calc((100vw - 1080px)/2));border-bottom:1px solid var(--line)}a{color:#bcefff}.back{padding:9px 12px;border:1px solid var(--line);border-radius:9px;text-decoration:none}main{width:min(1080px,calc(100% - 28px));margin:28px auto 50px}h1{margin:0 0 8px;font-size:clamp(25px,5vw,34px)}.intro,.note{color:var(--muted);font-size:14px;line-height:1.7}.intro{margin:0 0 20px}.panel{padding:clamp(16px,3vw,24px);border:1px solid var(--line);border-radius:16px;background:linear-gradient(155deg,rgba(16,38,58,.96),rgba(7,21,33,.98) 68%)}.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}.toolbar label{display:grid;gap:6px;color:var(--muted);font-size:13px;font-weight:700}.toolbar input{width:170px;max-width:100%;padding:11px;border:1px solid #386079;border-radius:8px;background:#071521;color:#e8f9ff;font:700 16px var(--sans);text-transform:uppercase}.toolbar button,.delete{padding:11px 14px;border:1px solid #40728a;border-radius:8px;background:#14394d;color:#e8f9ff;font:700 14px var(--sans);cursor:pointer}.toolbar button:hover,.toolbar button:focus-visible,.delete:hover,.delete:focus-visible{border-color:var(--cyan)}.status{min-height:1.5em;margin:0 0 10px;color:var(--green);font-size:13px}.status.error{color:#ffb2a7}.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;scrollbar-color:#40728a #071521}table{width:100%;min-width:850px;border-collapse:separate;border-spacing:0;text-align:center}th,td{height:48px;padding:4px 6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}th:last-child,td:last-child{border-right:0}thead th{position:sticky;top:0;z-index:2;background:#15384b;color:#d9f5ff}th:first-child,td:first-child{position:sticky;left:0;z-index:1;width:114px;min-width:114px;background:#102d3e;text-align:left;font-weight:800}thead th:first-child{z-index:3;background:#15384b}tbody tr:nth-child(even) td{background:#0b2231}tbody tr:nth-child(even) td:first-child{background:#122f40}.month{display:grid;place-items:center;width:100%;min-height:38px;border:1px solid transparent;border-radius:7px;background:transparent;color:#7894a2;font:800 19px var(--sans);cursor:pointer}.month[aria-pressed=true]{border-color:rgba(93,225,162,.42);background:rgba(35,124,93,.28);color:var(--green)}.month:hover,.month:focus-visible{border-color:var(--cyan);outline:none}.actions{width:115px;min-width:115px}.delete{padding:7px 9px;background:transparent;color:#d2e8ef;font-size:12px}.uncertain{display:inline-block;margin-top:3px;color:#f4ca80;font-size:11px;font-weight:600}.note{margin:13px 0 0;font-size:12px}@media(max-width:600px){main{margin:18px auto 30px}.panel{padding:12px}.toolbar input{width:150px}th,td{height:44px;padding:3px}.month{min-height:36px}}
+  </style>
+  <script src="etf-dividend-months.js" defer></script>
+</head>
+<body>
+  <header><a class="back" href="./">← 返回首頁</a></header>
+  <main>
+    <h1>🗓️ ETF 配息月份表</h1>
+    <p class="intro">依提供的圖片建立。點選月份格可新增或取消標記；新增 ETF 後也能繼續編輯。</p>
+    <section class="panel" aria-label="可編輯的配息月份表">
+      <form id="add-form" class="toolbar">
+        <label for="ticker">ETF 代碼<input id="ticker" name="ticker" maxlength="16" autocomplete="off" placeholder="例如 0056" required></label>
+        <button type="submit">新增 ETF</button>
+        <button id="export" type="button">匯出備份</button>
+        <button id="import" type="button">匯入備份</button>
+        <input id="import-file" type="file" accept="application/json,.json" hidden>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div class="scroll" tabindex="0" aria-label="月份表，可水平捲動">
+        <table><thead><tr><th scope="col">ETF</th><th scope="col">1 月</th><th scope="col">2 月</th><th scope="col">3 月</th><th scope="col">4 月</th><th scope="col">5 月</th><th scope="col">6 月</th><th scope="col">7 月</th><th scope="col">8 月</th><th scope="col">9 月</th><th scope="col">10 月</th><th scope="col">11 月</th><th scope="col">12 月</th><th class="actions" scope="col">操作</th></tr></thead><tbody id="rows"></tbody></table>
+      </div>
+      <p class="note">圖片沒有標示年份；月份標記僅供規劃，實際配息請以基金公告為準。00990A、00402A 的符號在 12 月欄外，月份待確認。修改儲存在此瀏覽器；換裝置前請匯出備份。</p>
+    </section>
+  </main>
+</body>
+</html>
