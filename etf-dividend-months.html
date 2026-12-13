@@ -56,7 +56,7 @@
         </table>
       </div>
       <p id="yield-status" class="note" aria-live="polite">配息率資料載入中…</p>
-      <p class="note">＄表示來源有月份標記；整列 ❌ 表示來源的 1–12 月都沒有標記，並非基金公告的「全年不配息」。00990A、00402A 的圖片符號在 12 月欄外，月份仍待確認。資料未標示年份；實際配息請以基金公告為準。</p>
+      <p class="note">＄表示來源有月份標記；整列 ❌ 表示來源的 1–12 月都沒有標記，並非基金公告的「全年不配息」。00990A、00402A 的圖片符號在 12 月欄外，月份仍待確認。原圖資料未標示年份；新加的 00405A、00406A 依<a href="https://www.twse.com.tw/zh/ETFortune/etfInfo/00405A" target="_blank" rel="noopener noreferrer">證交所 00405A</a>與<a href="https://www.twse.com.tw/zh/ETFortune/dividendList?stkNo=00406A" target="_blank" rel="noopener noreferrer">00406A</a>截至 2026-12-13 的除息資料標記，00405A 尚無配息紀錄。實際配息請以基金公告為準。</p>
     </section>
   </main>
   <script>
@@ -76,11 +76,13 @@
     ['00998A',[3,6,9,12]],['00999A',[3,6,9,12]],
     ['00400A',[1,2,3,4,5,6,7,8,9,10,11,12]],
     ['00401A',[1,2,3,4,5,6,7,8,9,10,11,12]],
-    ['00402A',[]],['00403A',[2,5,8,11]]
+    ['00402A',[]],['00403A',[2,5,8,11]],
+    ['00405A',[]],['00406A',[7,9,10,11,12]]
   ];
   var fifty=new Set(['00985A','00991A','00403A']);
   var overseas=new Set(['00983A','00986A','00988A','00989A','00990A','00997A','00998A','00402A']);
   var uncertain={'00990A':true,'00402A':true};
+  var rowNotes={'00405A':'2026 尚無配息','00406A':'2026 已公告'};
   var body=document.getElementById('rows');
   dividends.forEach(function(entry){
     var ticker=entry[0],months=entry[1];
@@ -97,6 +99,10 @@
     if(uncertain[ticker]){
       var hint=document.createElement('span');
       hint.className='uncertain';hint.textContent='月份待確認';heading.appendChild(hint);
+    }
+    if(rowNotes[ticker]){
+      var sourceNote=document.createElement('span');
+      sourceNote.className='uncertain';sourceNote.textContent=rowNotes[ticker];heading.appendChild(sourceNote);
     }
     row.appendChild(heading);
     for(var month=1;month<=12;month++){
