@@ -39,6 +39,26 @@
       }
       row.appendChild(cell);
     }
+    var yieldCell=document.createElement('td');
+    yieldCell.dataset.yieldTicker=ticker;
+    yieldCell.textContent='—';
+    row.appendChild(yieldCell);
     body.appendChild(row);
   });
+  var yieldStatus=document.getElementById('yield-status');
+  fetch('https://etfradar.app/data/etf_yields.json',{cache:'no-store'})
+    .then(function(response){if(!response.ok)throw new Error('HTTP '+response.status);return response.json();})
+    .then(function(result){
+      if(!result||!Array.isArray(result.items)||!/^\d{4}-\d{2}-\d{2}$/.test(result.quote_date))throw new Error('配息率資料格式不正確');
+      var yields=new Map(result.items.map(function(item){return [item.symbol,item.trailing_yield];}));
+      body.querySelectorAll('[data-yield-ticker]').forEach(function(cell){
+        var raw=yields.get(cell.dataset.yieldTicker);
+        var value=Number(raw);
+        if(raw!==null&&raw!==''&&Number.isFinite(value)&&value>=0&&value<=100){
+          cell.textContent=value===0?'0%':'約 '+Math.floor(value)+'～'+(Math.floor(value)+1)+'%';
+        }
+      });
+      yieldStatus.innerHTML='近一年配息率＝過去 12 個月實際配息合計 ÷ '+result.quote_date+' 收盤價；資料來源：<a href="https://etfradar.app/yields" target="_blank" rel="noopener noreferrer">ETF 雷達</a>。— 表示目前沒有可核對數值。配息率不等於報酬率。';
+    })
+    .catch(function(){yieldStatus.textContent='近一年配息率資料暫時無法載入；請稍後再試。';});
 })();

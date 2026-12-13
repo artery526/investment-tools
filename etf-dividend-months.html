@@ -32,9 +32,10 @@
     .none{font-size:18px}
     .uncertain{display:block;margin-top:3px;color:#f4ca80;font-size:11px;font-weight:600}
     .note{margin:13px 0 0;font-size:12px}
+    .note a{color:#8fe4ff}
     @media(max-width:600px){main{margin:18px auto 30px}.panel{padding:12px}th,td{height:44px;padding:3px}}
   </style>
-  <script src="etf-dividend-months.js" defer></script>
+  <script src="etf-dividend-months.js?v=20261213-yield1" defer></script>
 </head>
 <body>
   <header><a class="back" href="./">← 返回首頁</a></header>
@@ -44,10 +45,11 @@
     <section class="panel" aria-label="ETF 配息月份表">
       <div class="scroll" tabindex="0" aria-label="月份表，可水平捲動">
         <table>
-          <thead><tr><th scope="col">ETF</th><th scope="col">1 月</th><th scope="col">2 月</th><th scope="col">3 月</th><th scope="col">4 月</th><th scope="col">5 月</th><th scope="col">6 月</th><th scope="col">7 月</th><th scope="col">8 月</th><th scope="col">9 月</th><th scope="col">10 月</th><th scope="col">11 月</th><th scope="col">12 月</th></tr></thead>
+          <thead><tr><th scope="col">ETF</th><th scope="col">1 月</th><th scope="col">2 月</th><th scope="col">3 月</th><th scope="col">4 月</th><th scope="col">5 月</th><th scope="col">6 月</th><th scope="col">7 月</th><th scope="col">8 月</th><th scope="col">9 月</th><th scope="col">10 月</th><th scope="col">11 月</th><th scope="col">12 月</th><th scope="col">近一年年化配息率</th></tr></thead>
           <tbody id="rows"></tbody>
         </table>
       </div>
+      <p id="yield-status" class="note" aria-live="polite">配息率資料載入中…</p>
       <p class="note">＄表示來源有月份標記；整列 ❌ 表示來源的 1–12 月都沒有標記，並非基金公告的「全年不配息」。00990A、00402A 的圖片符號在 12 月欄外，月份仍待確認。資料未標示年份；實際配息請以基金公告為準。</p>
     </section>
   </main>
