@@ -1,9 +1,10 @@
 (function(){
   'use strict';
-  // Public, read-only data transcribed from the supplied image. Update this list when the owner gives new instructions.
+  // Public, read-only data from the supplied image and the owner's later instructions.
   // Symbols beyond the 12 month columns are not assigned a month.
   var dividends=[
-    ['56',[1,4,7,10]],['878',[2,5,8,11]],['919',[3,6,9,12]],
+    ['0056',[1,4,7,10]],['00878',[2,5,8,11]],['00919',[3,6,9,12]],
+    ['00929',[1,2,3,4,5,6,7,8,9,10,11,12]],
     ['00980A',[2,5,8,11]],['00981A',[3,6,9,12]],['00982A',[2,5,8,11]],
     ['00983A',[1]],['00984A',[1,4,7,10]],['00985A',[1]],
     ['00986A',[11]],['00987A',[11]],['00988A',[10]],
@@ -31,10 +32,10 @@
       var cell=document.createElement('td');
       if(months.includes(month)){
         cell.className='paid';cell.textContent='＄';
-        cell.setAttribute('aria-label',ticker+' '+month+' 月有圖片標記');
+        cell.setAttribute('aria-label',ticker+' '+month+' 月有配息標記');
       }else if(months.length===0){
         cell.className='none';cell.textContent='❌';
-        cell.setAttribute('aria-label',ticker+' '+month+' 月圖片未標記');
+        cell.setAttribute('aria-label',ticker+' '+month+' 月來源未標記');
       }
       row.appendChild(cell);
     }
