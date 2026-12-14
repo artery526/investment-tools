@@ -35,6 +35,7 @@
     .legend .badge{margin-left:0}
     .paid{background:rgba(35,124,93,.28);color:var(--green);font-size:21px;font-weight:800}
     tbody tr:nth-child(even) .paid{background:rgba(35,124,93,.28)}
+    .amount{display:block;margin-top:-2px;color:#d9f5ff;font-size:12px;font-weight:600;line-height:1.1}
     .none{font-size:18px}
     .uncertain{display:block;margin-top:3px;color:#f4ca80;font-size:11px;font-weight:600}
     .note{margin:13px 0 0;font-size:12px}
@@ -57,7 +58,7 @@
         </table>
       </div>
       <p id="yield-status" class="note" aria-live="polite">配息率資料載入中…</p>
-      <p class="note">＄表示來源有月份標記；整列 ❌ 表示來源的 1–12 月都沒有標記，並非基金公告的「全年不配息」。00990A、00402A 的圖片符號在 12 月欄外，月份仍待確認。原圖資料未標示年份；新加的 00405A、00406A 依<a href="https://www.twse.com.tw/zh/ETFortune/etfInfo/00405A" target="_blank" rel="noopener noreferrer">證交所 00405A</a>與<a href="https://www.twse.com.tw/zh/ETFortune/dividendList?stkNo=00406A" target="_blank" rel="noopener noreferrer">00406A</a>截至 2026-12-13 的除息資料標記，00405A 尚無配息紀錄。實際配息請以基金公告為準。</p>
+      <p class="note">＄表示來源有月份標記；金額顯示在＄下方；整列 ❌ 表示來源的 1–12 月都沒有標記，並非基金公告的「全年不配息」。00990A、00402A 的圖片符號在 12 月欄外，月份仍待確認。原圖資料未標示年份；新加的 00405A、00406A 依<a href="https://www.twse.com.tw/zh/ETFortune/etfInfo/00405A" target="_blank" rel="noopener noreferrer">證交所 00405A</a>與<a href="https://www.twse.com.tw/zh/ETFortune/dividendList?stkNo=00406A" target="_blank" rel="noopener noreferrer">00406A</a>截至 2026-12-13 的除息資料標記，00405A 尚無配息紀錄。實際配息請以基金公告為準。</p>
     </section>
   </main>
   <script>
@@ -84,6 +85,7 @@
   var overseas=new Set(['00983A','00986A','00988A','00989A','00990A','00997A','00998A','00402A']);
   var uncertain={'00990A':true,'00402A':true};
   var rowNotes={'00405A':'2026 尚無配息','00406A':'2026 已公告'};
+  var amounts={'00919':{12:'1.25'},'00981A':{12:'0.16'}};
   var body=document.getElementById('rows');
   dividends.forEach(function(entry){
     var ticker=entry[0],months=entry[1],name=entry[2];
@@ -112,6 +114,11 @@
       var cell=document.createElement('td');
       if(months.includes(month)){
         cell.className='paid';cell.textContent='＄';
+        if(amounts[ticker]&&amounts[ticker][month]){
+          var amount=document.createElement('span');
+          amount.className='amount';amount.textContent=amounts[ticker][month];
+          cell.appendChild(amount);
+        }
         cell.setAttribute('aria-label',ticker+' '+month+' 月有配息標記');
       }else if(months.length===0){
         cell.className='none';cell.textContent='❌';
